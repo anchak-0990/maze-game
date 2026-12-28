@@ -3,258 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAZE</title>
+<title>ЛАБІРИНТ — Anchak Games</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #000;
-    color: #00ff41;
-    font-family: monospace;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow-x: hidden;
-}
-
-.screen {
-    width: 100%;
-    max-width: 850px;
-    min-height: 100vh;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.hidden {
-    display: none !important;
-}
-
-h1 {
-    font-size: clamp(42px, 10vw, 90px);
-    margin: 0 0 10px;
-    text-shadow:
-        0 0 8px #00ff41,
-        0 0 20px #00ff41;
-    letter-spacing: 8px;
-}
-
-.subtitle {
-    color: #0a8f32;
-    margin-bottom: 40px;
-    text-align: center;
-}
-
-.menu-button {
-    width: min(320px, 90vw);
-    padding: 18px;
-    margin: 8px;
-    background: #000;
-    color: #00ff41;
-    border: 2px solid #00ff41;
-    font-family: monospace;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.15s;
-}
-
-.menu-button:hover {
-    background: #00ff41;
-    color: #000;
-    box-shadow: 0 0 20px #00ff41;
-}
-
-.menu-button:active {
-    transform: scale(0.97);
-}
-
-.info {
-    margin-top: 30px;
-    color: #087b2b;
-    text-align: center;
-    line-height: 1.7;
-}
-
-.topbar {
-    width: 100%;
-    max-width: 720px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-}
-
-.stats {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-}
-
-.stat {
-    color: #00ff41;
-    font-size: 14px;
-}
-
-.game-title {
-    font-size: 22px;
-    letter-spacing: 3px;
-}
-
-canvas {
-    display: block;
-    width: min(720px, 92vw);
-    height: min(720px, 72vh);
-    max-width: 720px;
-    max-height: 720px;
-    aspect-ratio: 1 / 1;
-    border: 2px solid #00ff41;
-    background: #000;
-    box-shadow:
-        0 0 10px #00ff41,
-        inset 0 0 20px rgba(0, 255, 65, 0.1);
-    touch-action: none;
-}
-
-.controls {
-    margin-top: 15px;
-    display: grid;
-    grid-template-columns: repeat(3, 62px);
-    grid-template-rows: repeat(2, 62px);
-    gap: 6px;
-}
-
-.control {
-    background: #000;
-    color: #00ff41;
-    border: 1px solid #00ff41;
-    font-family: monospace;
-    font-size: 22px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-    touch-action: manipulation;
-}
-
-.control:active {
-    background: #00ff41;
-    color: #000;
-}
-
-#upButton {
-    grid-column: 2;
-    grid-row: 1;
-}
-
-#leftButton {
-    grid-column: 1;
-    grid-row: 2;
-}
-
-#downButton {
-    grid-column: 2;
-    grid-row: 2;
-}
-
-#rightButton {
-    grid-column: 3;
-    grid-row: 2;
-}
-
-.game-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.small-button {
-    padding: 10px 15px;
-    background: #000;
-    color: #00ff41;
-    border: 1px solid #00ff41;
-    font-family: monospace;
-    cursor: pointer;
-}
-
-.small-button:hover {
-    background: #00ff41;
-    color: #000;
-}
-
-.pause-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.92);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 10;
-}
-
-.pause-box {
-    border: 2px solid #00ff41;
-    padding: 40px;
-    text-align: center;
-    box-shadow: 0 0 30px #00ff41;
-}
-
-.pause-box h2 {
-    font-size: 35px;
-    margin-top: 0;
-}
-
-.win-box {
-    text-align: center;
-    border: 2px solid #00ff41;
-    padding: 35px 25px;
-    width: min(500px, 90vw);
-    box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
-}
-
-.win-box h2 {
-    font-size: clamp(28px, 7vw, 50px);
-    margin-top: 0;
-    text-shadow: 0 0 15px #00ff41;
-}
-
-.final-stats {
-    margin: 25px 0;
-    line-height: 2;
-}
-
-@media (max-width: 500px) {
-    .screen {
-        padding: 12px;
-    }
-
-    .topbar {
-        justify-content: center;
-    }
-
-    .game-title {
-        width: 100%;
-        text-align: center;
-    }
-
-    .stats {
-        justify-content: center;
-    }
-
-    canvas {
-        width: 94vw;
-        height: 94vw;
-    }
-}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff8dc;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;align-items:center;overflow-x:hidden;background:
+ radial-gradient(circle at 18% 8%,rgba(255,230,150,.35),transparent 34%),
+ radial-gradient(circle at 85% 90%,rgba(80,180,90,.28),transparent 40%),
+ linear-gradient(160deg,#123d1e 0%,#1d5c2a 38%,#0d2f1a 100%)}
+body::before{content:"🌿 🌸 🍃 🌼 🌿";position:fixed;inset:auto 0 6px 0;text-align:center;font-size:20px;letter-spacing:26px;opacity:.55;pointer-events:none}
+.screen{width:100%;max-width:850px;min-height:100vh;padding:20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.hidden{display:none!important}
+h1{font-size:clamp(42px,10vw,92px);margin:0 0 8px;letter-spacing:4px;color:#f7e7a1;text-shadow:0 3px 0 #2e6b34,0 6px 0 #1c4a24,0 10px 24px rgba(0,0,0,.55),0 0 34px rgba(255,215,110,.45)}
+.subtitle{color:#d9f2c2;margin-bottom:34px;text-align:center;font-size:18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.menu-button{width:min(330px,90vw);padding:17px;margin:8px;background:linear-gradient(180deg,#3f9142,#256b31);color:#fff8dc;border:2px solid #d9c27a;border-radius:16px;font-family:inherit;font-size:19px;font-weight:700;letter-spacing:1px;cursor:pointer;box-shadow:0 6px 0 #173f20,0 12px 24px rgba(0,0,0,.35);transition:.15s}
+.menu-button:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.menu-button:active{transform:scale(.97)}
+.info{margin-top:28px;color:#eaf7d2;text-align:center;line-height:1.75;background:rgba(10,40,20,.55);border:1px solid rgba(217,194,122,.55);border-radius:18px;padding:16px 22px;backdrop-filter:blur(3px)}
+.topbar{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{color:#fff3c4;font-size:14px;background:rgba(10,40,20,.65);border:1px solid rgba(217,194,122,.6);border-radius:999px;padding:5px 11px}
+.game-title{font-size:24px;letter-spacing:3px;color:#f7e7a1;text-shadow:0 2px 0 #1c4a24}
+canvas{display:block;width:min(720px,92vw);height:min(720px,72vh);max-width:720px;max-height:720px;aspect-ratio:1/1;border:4px solid #8a6f3f;border-radius:18px;background:#274d26;box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 3px #d9c27a,0 0 42px rgba(255,215,110,.25);touch-action:none}
+.controls{margin-top:15px;display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(2,62px);gap:6px}
+.control{background:linear-gradient(180deg,#3f9142,#256b31);color:#fff8dc;border:2px solid #d9c27a;border-radius:14px;font-size:22px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;box-shadow:0 4px 0 #173f20}
+.control:active{filter:brightness(1.25)}
+#upButton{grid-column:2;grid-row:1}#leftButton{grid-column:1;grid-row:2}#downButton{grid-column:2;grid-row:2}#rightButton{grid-column:3;grid-row:2}
+.game-buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.small-button{padding:10px 15px;background:rgba(10,40,20,.75);color:#fff3c4;border:1px solid #d9c27a;border-radius:999px;font-family:inherit;cursor:pointer}
+.small-button:hover{background:#3f9142}
+.pause-overlay{position:fixed;inset:0;background:rgba(6,26,12,.88);display:flex;justify-content:center;align-items:center;z-index:10}
+.pause-box,.win-box{border:2px solid #d9c27a;border-radius:22px;padding:38px 28px;text-align:center;background:linear-gradient(180deg,rgba(29,92,42,.95),rgba(13,47,26,.97));box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.pause-box h2{font-size:35px;margin-top:0;color:#f7e7a1}
+.win-box{width:min(500px,90vw)}
+.win-box h2{font-size:clamp(28px,7vw,50px);margin-top:0;color:#f7e7a1;text-shadow:0 3px 0 #1c4a24,0 0 24px rgba(255,215,110,.5)}
+.final-stats{margin:25px 0;line-height:2;color:#eaf7d2}
+@media(max-width:500px){.screen{padding:12px}.topbar{justify-content:center}.game-title{width:100%;text-align:center}.stats{justify-content:center}canvas{width:94vw;height:94vw}}
 </style>
 </head>
 
@@ -264,40 +48,40 @@ canvas {
 
 <section id="menuScreen" class="screen" style="position:relative">
 
-    <h1>MAZE</h1>
+    <h1>🌿 ЛАБІРИНТ 🌿</h1>
 
     <div class="subtitle">
-        FIND THE EXIT // SYSTEM ONLINE
+        Знайди світящийся вихід крізь живопліт 🏮
     </div>
 
     <button id="campaignButton" class="menu-button">
-        ▶ CAMPAIGN
+        ▶ КАМПАНІЯ
     </button>
 
     <button id="randomButton" class="menu-button">
-        ⚡ RANDOM
+        ⚡ ВИПАДКОВИЙ
     </button>
 
 <div class="info">
 
     <div id="totalCompletedText">
-        LEVELS COMPLETED: 0
+        РІВНІВ ПРОЙДЕНО: 0
     </div>
 
     <br>
 
     <div id="campaignProgressText">
-        CAMPAIGN: 0 / 50
+        КАМПАНІЯ: 0 / 50
     </div>
 
     <br>
 
-    CAMPAIGN — пройти всі рівні по порядку.<br>
-    RANDOM — випадковий лабіринт і випадкова складність.<br><br>
-    Стрілки / WASD або кнопки на екрані.
+    КАМПАНІЯ — пройти всі 50 рівнів по порядку.<br>
+    ВИПАДКОВИЙ — новий лабіринт і складність щоразу.<br><br>
+    Герой із ліхтарем лишає золотий слід стежки.<br>Стрілки / WASD, свайпи або кнопки на екрані.
 
 </div>
-<a href="https://anchak-0990.github.io/anchak-games/" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(10,16,40,.82);color:#00ff41;text-decoration:none;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #00ff41;white-space:nowrap">← До каталогу Anchak Games</a>
+<a href="https://anchak-0990.github.io/anchak-games/" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(13,47,26,.9);color:#fff3c4;text-decoration:none;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #d9c27a;white-space:nowrap">← До каталогу Anchak Games</a>
 </section>
 
 
@@ -308,28 +92,28 @@ canvas {
     <div class="topbar">
 
         <div class="game-title">
-            MAZE
+            🌿 ЛАБІРИНТ
         </div>
 
         <div class="stats">
             <span id="levelText" class="stat">
-                LEVEL 1
+                РІВЕНЬ 1
             </span>
 
             <span id="modeText" class="stat">
-                CAMPAIGN
+                КАМПАНІЯ
             </span>
 
             <span id="difficultyText" class="stat">
-                DIFFICULTY: EASY
+                СКЛАДНІСТЬ: ЛЕГКА
             </span>
 
             <span id="movesText" class="stat">
-                MOVES: 0
+                ХОДИ: 0
             </span>
 
             <span id="timerText" class="stat">
-                TIME: 0
+                ЧАС: 0
             </span>
         </div>
 
@@ -363,15 +147,15 @@ canvas {
     <div class="game-buttons">
 
         <button id="pauseButton" class="small-button">
-            Ⅱ PAUSE
+            Ⅱ ПАУЗА
         </button>
 
         <button id="restartButton" class="small-button">
-            ↻ RESTART
+            ↻ ЗАНОВО
         </button>
 
         <button id="gameMenuButton" class="small-button">
-            MENU
+            МЕНЮ
         </button>
 
     </div>
@@ -385,14 +169,14 @@ canvas {
 
     <div class="pause-box">
 
-        <h2>PAUSED</h2>
+        <h2>🏮 ПАУЗА</h2>
 
         <button id="resumeButton" class="menu-button">
-            ▶ RESUME
+            ▶ ДАЛІ
         </button>
 
         <button id="pauseMenuButton" class="menu-button">
-            MENU
+            МЕНЮ
         </button>
 
     </div>
@@ -407,28 +191,28 @@ canvas {
     <div class="win-box">
 
         <h2 id="finalLevelText">
-            LEVEL COMPLETE
+            РІВЕНЬ ПРОЙДЕНО
         </h2>
 
         <div id="finalMessageText" class="subtitle">
-            LEVEL CLEARED
+            ВИХІД ЗНАЙДЕНО ✨
         </div>
 
         <div id="finalStatsText" class="final-stats">
-            TIME: 0<br>
-            MOVES: 0
+            ЧАС: 0<br>
+            ХОДИ: 0
         </div>
 
         <button id="nextButton" class="menu-button">
-            NEXT LEVEL
+            НАСТУПНИЙ РІВЕНЬ
         </button>
 
         <button id="winMenuButton" class="menu-button">
-            MENU
+            МЕНЮ
         </button>
 
     </div>
-<a href="https://anchak-0990.github.io/anchak-games/" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(10,16,40,.82);color:#00ff41;text-decoration:none;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #00ff41;white-space:nowrap">← До каталогу Anchak Games</a>
+<a href="https://anchak-0990.github.io/anchak-games/" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;background:rgba(13,47,26,.9);color:#fff3c4;text-decoration:none;font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;border:1px solid #d9c27a;white-space:nowrap">← До каталогу Anchak Games</a>
 </section>
 
 
@@ -537,6 +321,8 @@ let currentLevel = 1;
 let currentMode = "campaign";
 
 let moves = 0;
+let trail = [{x:0,y:0}];
+let animId = null;
 let seconds = 0;
 
 let timer = null;
@@ -584,38 +370,38 @@ function getMazeSize(level) {
 function getDifficultyName(level) {
 
     if (level <= 3) {
-        return "EASY";
+        return "ЛЕГКА";
     }
 
     if (level <= 6) {
-        return "NORMAL";
+        return "СЕРЕДНЯ";
     }
 
     if (level <= 10) {
-        return "MEDIUM";
+        return "СЕРЕДНЯ+";
     }
 
     if (level <= 15) {
-        return "HARD";
+        return "ВАЖКА";
     }
 
     if (level <= 20) {
-        return "VERY HARD";
+        return "ДУЖЕ ВАЖКА";
     }
 
     if (level <= 25) {
-        return "EXTREME";
+        return "ЕКСТРИМ";
     }
 
     if (level <= 30) {
-        return "NIGHTMARE";
+        return "ЖАХ";
     }
 
     if (level <= 35) {
-        return "INSANE";
+        return "БЕЗУМНА";
     }
 
-    return "IMPOSSIBLE";
+    return "НЕМОЖЛИВА";
 }
 
 function getDifficulty(level) {
@@ -1164,10 +950,10 @@ function generateMaze(
 function updateMenuStats() {
 
     totalCompletedText.textContent =
-        "LEVELS COMPLETED: " + totalCompleted;
+        "РІВНІВ ПРОЙДЕНО: " + totalCompleted;
 
     campaignProgressText.textContent =
-        "CAMPAIGN: " +
+        "КАМПАНІЯ: " +
         campaignProgress +
         " / 50";
 }
@@ -1246,6 +1032,8 @@ function startGame(
         y: 0
     };
 
+    trail = [{x:0, y:0}];
+
 
     exit = {
         x: size - 1,
@@ -1263,34 +1051,40 @@ function startGame(
 
 
     levelText.textContent =
-        "LEVEL " + currentLevel;
+        "РІВЕНЬ " + currentLevel;
 
 
     modeText.textContent =
         currentMode === "campaign"
-            ? "CAMPAIGN"
-            : "RANDOM";
+            ? "КАМПАНІЯ"
+            : "ВИПАДКОВИЙ";
 
     difficultyText.textContent =
-        "DIFFICULTY: " +
+        "СКЛАДНІСТЬ: " +
         getDifficultyName(currentLevel);
 
 
     movesText.textContent =
-        "MOVES: 0";
+        "ХОДИ: 0";
 
 
     timerText.textContent =
-        "TIME: 0";
+        "ЧАС: 0";
 
 
     pauseButton.textContent =
-        "Ⅱ PAUSE";
+        "Ⅱ ПАУЗА";
 
 
     resizeCanvas();
 
     drawMaze();
+
+    cancelAnimationFrame(animId);
+    (function animate(){
+        if (gameActive && !gamePaused) drawMaze();
+        if (gameActive) animId = requestAnimationFrame(animate);
+    })();
 
 
     timer =
@@ -1305,7 +1099,7 @@ function startGame(
                     seconds++;
 
                     timerText.textContent =
-                        "TIME: " + seconds;
+                        "ЧАС: " + seconds;
                 }
 
             },
@@ -1342,169 +1136,106 @@ function resizeCanvas() {
    DRAW
    ========================================================= */
 
+function hash2(x,y){let h=(x*374761393+y*668265263)^0x5bf03635;h=(h^(h>>13))*1274126177;return ((h^(h>>16))>>>0)/4294967295;}
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
 function drawMaze() {
+    if (!maze || maze.length === 0) return;
+    const size = maze.length;
+    const cell = canvas.width / size;
+    const t = performance.now() / 1000;
+    const W = canvas.width, H = canvas.height;
 
-    if (
-        !maze ||
-        maze.length === 0
-    ) {
-        return;
-    }
-
-
-    const size =
-        maze.length;
-
-
-    const cell =
-        canvas.width / size;
-
-
-    ctx.clearRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-
-    /*
-     * Background
-     */
-
-    ctx.fillStyle = "#000";
-
-    ctx.fillRect(
-        0,
-        0,
-        canvas.width,
-        canvas.height
-    );
-
-
-    /*
-     * Walls
-     */
-
-    ctx.fillStyle = "#062b12";
-
-    for (
-        let y = 0;
-        y < size;
-        y++
-    ) {
-
-        for (
-            let x = 0;
-            x < size;
-            x++
-        ) {
-
-            if (
-                maze[y][x] === 1
-            ) {
-
-                ctx.fillRect(
-                    x * cell,
-                    y * cell,
-                    cell,
-                    cell
-                );
-            }
+    /* Кам'яна стежка-фон, як на обкладинці */
+    const bg = ctx.createLinearGradient(0,0,W,H);
+    bg.addColorStop(0,'#e8dcc0'); bg.addColorStop(.5,'#d9c9a3'); bg.addColorStop(1,'#c9b586');
+    ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+    for (let y=0;y<size;y++) for (let x=0;x<size;x++){
+        if (maze[y][x]===1) continue;
+        const h1=hash2(x,y);
+        ctx.fillStyle = h1>.5 ? 'rgba(255,250,230,.35)' : 'rgba(150,125,80,.18)';
+        rr(x*cell+cell*.06, y*cell+cell*.06, cell*.88, cell*.88, cell*.18); ctx.fill();
+        ctx.strokeStyle='rgba(140,115,70,.35)'; ctx.lineWidth=Math.max(1,cell*.03); ctx.stroke();
+        if (h1>.86){ /* квіточка біля стежки */
+            const fx=x*cell+cell*(.2+h1*.5), fy=y*cell+cell*.82;
+            ctx.fillStyle='#fff'; for(let i=0;i<5;i++){const a=i/5*Math.PI*2;ctx.beginPath();ctx.arc(fx+Math.cos(a)*cell*.07,fy+Math.sin(a)*cell*.07,cell*.055,0,7);ctx.fill();}
+            ctx.fillStyle='#ffcf3f'; ctx.beginPath(); ctx.arc(fx,fy,cell*.05,0,7); ctx.fill();
         }
     }
 
-
-    /*
-     * Grid / wall glow
-     */
-
-    ctx.strokeStyle = "#00ff41";
-
-    ctx.lineWidth =
-        Math.max(
-            1,
-            cell * 0.055
-        );
-
-
-    for (
-        let y = 0;
-        y < size;
-        y++
-    ) {
-
-        for (
-            let x = 0;
-            x < size;
-            x++
-        ) {
-
-            if (
-                maze[y][x] === 1
-            ) {
-
-                ctx.strokeRect(
-                    x * cell,
-                    y * cell,
-                    cell,
-                    cell
-                );
-            }
+    /* Золотий слід стежки героя */
+    if (trail.length>1){
+        ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+        for (const [w,col,blur] of [[.30,'rgba(255,190,60,.30)',cell*.5],[.13,'rgba(255,215,110,.85)',cell*.35],[.05,'rgba(255,250,220,.95)',0]]){
+            ctx.strokeStyle=col; ctx.lineWidth=Math.max(1.5,cell*w); ctx.shadowColor='#ffbe3c'; ctx.shadowBlur=blur;
+            ctx.beginPath();
+            trail.forEach((pt,i)=>{const px=(pt.x+.5)*cell, py=(pt.y+.5)*cell; i?ctx.lineTo(px,py):ctx.moveTo(px,py);});
+            ctx.stroke();
         }
+        ctx.restore();
+        /* іскорки вздовж сліду */
+        ctx.fillStyle='rgba(255,230,150,.9)';
+        trail.forEach((pt,i)=>{ if(i%2) return; const tw=.6+.4*Math.sin(t*4+i);
+            ctx.beginPath(); ctx.arc((pt.x+.5)*cell+Math.sin(i*7.3)*cell*.16,(pt.y+.5)*cell+Math.cos(i*5.1)*cell*.16,Math.max(1,cell*.045*tw),0,7); ctx.fill(); });
     }
 
+    /* Стіни-живопліт: камінь знизу, зелень і плющ зверху */
+    for (let y=0;y<size;y++) for (let x=0;x<size;x++){
+        if (maze[y][x]!==1) continue;
+        const px=x*cell, py=y*cell, h1=hash2(x*3+1,y*5+2);
+        ctx.fillStyle='rgba(60,45,25,.35)'; rr(px+cell*.05,py+cell*.14,cell*.94,cell*.9,cell*.16); ctx.fill();
+        const g=ctx.createLinearGradient(px,py,px,py+cell);
+        g.addColorStop(0, h1>.5?'#69b83e':'#5cab37'); g.addColorStop(.55,'#3e8a2c'); g.addColorStop(1,'#256b31');
+        ctx.fillStyle=g; rr(px+cell*.02,py+cell*.02,cell*.96,cell*.96,cell*.2); ctx.fill();
+        /* листячко */
+        for(let i=0;i<7;i++){const lx=px+cell*(.12+hash2(x*7+i,y*11)*.76), ly=py+cell*(.12+hash2(x*13,y*7+i)*.6);
+            ctx.fillStyle=['#7cc94e','#4f9c34','#8fd95e','#357a28'][i%4];
+            ctx.beginPath(); ctx.arc(lx,ly,cell*(.09+hash2(i,x+y)*.07),0,7); ctx.fill();}
+        /* кам'яна основа + плющ */
+        ctx.fillStyle='rgba(150,140,120,.85)'; rr(px+cell*.06,py+cell*.8,cell*.88,cell*.16,cell*.07); ctx.fill();
+        ctx.strokeStyle='rgba(46,107,52,.8)'; ctx.lineWidth=Math.max(1,cell*.035);
+        ctx.beginPath(); ctx.moveTo(px+cell*(.15+h1*.6),py+cell*.05);
+        ctx.quadraticCurveTo(px+cell*(.3+h1*.4),py+cell*.5,px+cell*(.2+h1*.55),py+cell*.92); ctx.stroke();
+        if (h1>.78){ctx.fillStyle='#ffb7d5';ctx.beginPath();ctx.arc(px+cell*.8,py+cell*.22,cell*.06,0,7);ctx.fill();
+            ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(px+cell*.8,py+cell*.22,cell*.025,0,7);ctx.fill();}
+    }
 
-    /*
-     * Exit
-     */
+    /* Вихід-портал: кам'яна арка зі світлом */
+    const ex=(exit.x+.5)*cell, ey=(exit.y+.5)*cell, pulse=.75+.25*Math.sin(t*3);
+    const glow=ctx.createRadialGradient(ex,ey,cell*.05,ex,ey,cell*1.5);
+    glow.addColorStop(0,`rgba(255,240,180,${.95*pulse})`); glow.addColorStop(.45,'rgba(255,205,90,.55)'); glow.addColorStop(1,'rgba(255,205,90,0)');
+    ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(ex,ey,cell*1.5,0,7); ctx.fill();
+    ctx.fillStyle='#a99a7d'; rr(ex-cell*.34,ey-cell*.42,cell*.13,cell*.84,cell*.05); ctx.fill();
+    rr(ex+cell*.21,ey-cell*.42,cell*.13,cell*.84,cell*.05); ctx.fill();
+    ctx.strokeStyle='#8a7a5c'; ctx.lineWidth=cell*.13;
+    ctx.beginPath(); ctx.arc(ex,ey-cell*.1,cell*.28,Math.PI,0); ctx.stroke();
+    ctx.fillStyle='#fff6cf'; ctx.beginPath(); ctx.arc(ex,ey+cell*.02,cell*.2*pulse,0,7); ctx.fill();
+    ctx.font=`${Math.max(12,cell*.42)}px serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('✨',ex,ey-cell*.02);
 
-    const exitPadding =
-        cell * 0.18;
+    /* Свічення ліхтаря навколо героя */
+    const hx=(player.x+.5)*cell, hy=(player.y+.5)*cell;
+    const lg=ctx.createRadialGradient(hx,hy,cell*.05,hx,hy,cell*1.9);
+    lg.addColorStop(0,`rgba(255,225,150,${.55+.1*Math.sin(t*5)})`); lg.addColorStop(1,'rgba(255,225,150,0)');
+    ctx.fillStyle=lg; ctx.beginPath(); ctx.arc(hx,hy,cell*1.9,0,7); ctx.fill();
 
-
-    ctx.fillStyle = "#ff1744";
-
-    ctx.shadowColor = "#ff1744";
-
-    ctx.shadowBlur = 15;
-
-
-    ctx.fillRect(
-        exit.x * cell + exitPadding,
-        exit.y * cell + exitPadding,
-        cell - exitPadding * 2,
-        cell - exitPadding * 2
-    );
-
-
-    ctx.shadowBlur = 0;
-
-
-    /*
-     * Player
-     */
-
-    const playerPadding =
-        cell * 0.22;
-
-
-    ctx.fillStyle = "#00ff41";
-
-    ctx.shadowColor = "#00ff41";
-
-    ctx.shadowBlur = 18;
-
-
-    ctx.fillRect(
-        player.x * cell + playerPadding,
-        player.y * cell + playerPadding,
-        cell - playerPadding * 2,
-        cell - playerPadding * 2
-    );
-
-
-    ctx.shadowBlur = 0;
+    /* Герой із ліхтарем */
+    ctx.save(); ctx.translate(hx,hy);
+    ctx.fillStyle='rgba(60,45,25,.35)'; ctx.beginPath(); ctx.ellipse(0,cell*.34,cell*.26,cell*.09,0,0,7); ctx.fill();
+    ctx.fillStyle='#1f7a8c'; /* плащ */
+    ctx.beginPath(); ctx.moveTo(-cell*.2,cell*.36); ctx.quadraticCurveTo(-cell*.3,-cell*.05,0,-cell*.16);
+    ctx.quadraticCurveTo(cell*.3,-cell*.05,cell*.2,cell*.36); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#8a5a2b'; rr(-cell*.13,-cell*.08,cell*.26,cell*.3,cell*.07); ctx.fill(); /* рюкзак */
+    ctx.fillStyle='#f2c79b'; ctx.beginPath(); ctx.arc(0,-cell*.26,cell*.17,0,7); ctx.fill(); /* голова */
+    ctx.fillStyle='#5a3a1a'; ctx.beginPath(); ctx.arc(0,-cell*.32,cell*.175,Math.PI*.95,Math.PI*2.05); ctx.fill(); /* волосся */
+    /* ліхтар у руці */
+    const lx=cell*.3, ly=cell*.08+Math.sin(t*5)*cell*.02;
+    ctx.strokeStyle='#6b4a1f'; ctx.lineWidth=Math.max(1.5,cell*.04);
+    ctx.beginPath(); ctx.moveTo(cell*.14,cell*.02); ctx.lineTo(lx,ly-cell*.1); ctx.stroke();
+    ctx.fillStyle='#ffdf8a'; ctx.shadowColor='#ffbe3c'; ctx.shadowBlur=cell*.45;
+    rr(lx-cell*.09,ly-cell*.1,cell*.18,cell*.24,cell*.05); ctx.fill(); ctx.shadowBlur=0;
+    ctx.strokeStyle='#6b4a1f'; ctx.strokeRect(lx-cell*.09,ly-cell*.1,cell*.18,cell*.24);
+    ctx.restore();
 }
 
 
@@ -1553,11 +1284,14 @@ function movePlayer(
 
     player.y = newY;
 
+    trail.push({x:newX, y:newY});
+    if (trail.length > 400) trail.shift();
+
     moves++;
 
 
     movesText.textContent =
-        "MOVES: " + moves;
+        "ХОДИ: " + moves;
 
 
     drawMaze();
@@ -1614,16 +1348,16 @@ function completeLevel() {
 
 
     finalLevelText.textContent =
-        "LEVEL " +
+        "РІВЕНЬ " +
         currentLevel +
-        " COMPLETE";
+        " ПРОЙДЕНО ✨";
 
 
     finalStatsText.innerHTML =
-        "TIME: " +
+        "ЧАС: " +
         seconds +
         "<br>" +
-        "MOVES: " +
+        "ХОДИ: " +
         moves;
 
 
@@ -1632,20 +1366,20 @@ function completeLevel() {
     ) {
 
         finalMessageText.textContent =
-            "LEVEL CLEARED";
+            "ВИХІД ЗНАЙДЕНО ✨";
 
         nextButton.textContent =
             currentLevel >= 50
                 ? "FINISH"
-                : "NEXT LEVEL";
+                : "НАСТУПНИЙ РІВЕНЬ";
 
     } else {
 
         finalMessageText.textContent =
-            "NEW MAZE READY";
+            "НОВИЙ ЛАБІРИНТ ГОТОВИЙ 🌿";
 
         nextButton.textContent =
-            "NEXT RANDOM";
+            "ЩЕ ВИПАДКОВИЙ";
     }
 
 
@@ -1728,7 +1462,7 @@ function togglePause() {
         );
 
         pauseButton.textContent =
-            "▶ RESUME";
+            "▶ ДАЛІ";
 
     } else {
 
@@ -1737,7 +1471,7 @@ function togglePause() {
         );
 
         pauseButton.textContent =
-            "Ⅱ PAUSE";
+            "Ⅱ ПАУЗА";
     }
 }
 
